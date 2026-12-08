@@ -2,13 +2,190 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>สมัครสมาชิก - ร้านขายอุปกรณ์ไอทีอย่างง่าย</title>
+    <!-- นำเข้าฟอนต์ภาษาไทย Prompt -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ตั้งค่าพื้นฐานของหน้าเว็บ */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ส่วนหัวและเมนูนำทาง */
+        header {
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 28px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            margin-top: 10px;
+            color: #64748b;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        hr {
+            display: none;
+        }
+
+        /* ส่วนเนื้อหาหลัก */
+        main {
+            max-width: 600px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        main h2 {
+            color: #0f172a;
+            border-left: 5px solid #2563eb;
+            padding-left: 12px;
+            margin-bottom: 8px;
+            font-size: 24px;
+        }
+
+        main > p {
+            color: #475569;
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+
+        /* การ์ดฟอร์มสมัครสมาชิก */
+        form {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        form p:last-child {
+            margin-bottom: 0;
+            margin-top: 24px;
+            display: flex;
+            gap: 12px;
+        }
+
+        label {
+            display: inline-block;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        input[type="tel"],
+        input[type="password"],
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 15px;
+            color: #0f172a;
+            background-color: #f8fafc;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            background-color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        /* ปุ่มกด */
+        button {
+            font-family: 'Prompt', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        button[type="submit"] {
+            background-color: #2563eb;
+            color: #ffffff;
+            flex: 1;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        button[type="reset"] {
+            background-color: #e2e8f0;
+            color: #334155;
+        }
+
+        button[type="reset"]:hover {
+            background-color: #cbd5e1;
+        }
+
+        /* ส่วนท้ายเว็บ */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            background-color: #e2e8f0;
+            color: #475569;
+            font-size: 14px;
+        }
+    </style>
 </head>
 <body>
 
     <header>
         <h1>ร้าน IT Simple Shop</h1>
-
         <nav>
             <a href="index.html">หน้าแรก</a> |
             <a href="products.html">สินค้าทั้งหมด</a> |
@@ -23,18 +200,14 @@
         <p>กรุณากรอกข้อมูลด้านล่างเพื่อสร้างบัญชีผู้ใช้งาน</p>
 
         <form action="#" method="post">
-
             <p>
                 <label for="username">Username (เบอร์โทรศัพท์):</label><br>
-                <input type="tel" id="username" name="username"
-                placeholder="เช่น 0812345678"
-                pattern="[0-9]{10}" maxlength="10" required>
+                <input type="tel" id="username" name="username" placeholder="เช่น 0812345678" pattern="[0-9]{10}" maxlength="10" required>
             </p>
 
             <p>
                 <label for="password">Password:</label><br>
-                <input type="password" id="password" name="password"
-                minlength="6" required>
+                <input type="password" id="password" name="password" minlength="6" required>
             </p>
 
             <p>
@@ -44,15 +217,13 @@
 
             <p>
                 <label for="address">ที่อยู่:</label><br>
-                <textarea id="address" name="address"
-                rows="4" cols="40" required></textarea>
+                <textarea id="address" name="address" rows="4" cols="40" required></textarea>
             </p>
 
             <p>
                 <button type="submit">สมัครสมาชิก</button>
                 <button type="reset">ล้างข้อมูล</button>
             </p>
-
         </form>
     </main>
 
