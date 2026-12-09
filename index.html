@@ -1,20 +1,175 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>หน้าแรก - ร้านขายอุปกรณ์ไอทีอย่างง่าย</title>
+    <!-- นำเข้าฟอนต์ภาษาไทย Prompt -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ตั้งค่าพื้นฐานของหน้าเว็บ */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ส่วนหัวและเมนูนำทาง (คุมโทนเดียวกับหน้าสินค้า) */
+        header {
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 28px;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        hr {
+            display: none;
+        }
+
+        /* ส่วนเนื้อหาหลัก */
+        main {
+            max-width: 900px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1; /* ดัน footer ให้ชิดขอบล่างเสมอ */
+        }
+
+        /* กล่องข้อความต้อนรับ */
+        main h2 {
+            color: #0f172a;
+            border-left: 5px solid #2563eb;
+            padding-left: 12px;
+            margin-bottom: 12px;
+            font-size: 24px;
+        }
+
+        main > p {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            color: #475569;
+            margin-bottom: 35px;
+        }
+
+        /* หัวข้อสินค้าแนะนำ */
+        main h3 {
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        /* จัดรายการสินค้าแนะนำให้เรียงแบบ Grid การ์ด */
+        ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* ซ่อนแท็ก <br> ที่คั่นระหว่าง <li> เดิมเพื่อไม่ให้กระทบ Grid */
+        ul > br {
+            display: none;
+        }
+
+        li {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        li:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        li strong {
+            display: block;
+            font-size: 18px;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        /* ตกแต่งลิงก์ดูรายละเอียดให้เป็นปุ่มกด */
+        li a {
+            display: inline-block;
+            margin-top: 15px;
+            background-color: #2563eb;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        li a:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* ส่วนท้ายเว็บ */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            background-color: #e2e8f0;
+            color: #475569;
+            font-size: 14px;
+        }
+    </style>
 </head>
 <body>
 
     <header>
         <h1>ร้าน IT Simple Shop</h1>
         <p>แหล่งรวมอุปกรณ์ไอทีราคาประหยัด สำหรับการเรียนรู้</p>
-
         <nav>
-            <a href="index.html">หน้าแรก</a> |
-            <a href="products.html">สินค้าทั้งหมด</a> |
-            <a href="register.html">สมัครสมาชิก</a> |
+            <a href="index.html">หน้าแรก</a>
+            <a href="products.html">สินค้าทั้งหมด</a>
+            <a href="register.html">สมัครสมาชิก</a>
             <a href="contact.html">ติดต่อเรา</a>
         </nav>
         <hr>
@@ -27,12 +182,14 @@
         <h3>สินค้าแนะนำประจำสัปดาห์</h3>
         <ul>
             <li>
-                <strong>เมาส์ไร้สาย (Wireless Mouse)</strong> - ราคา 350 บาท
+                <strong>เมาส์ไร้สาย (Wireless Mouse)</strong>
+                ราคา 350 บาท 
                 <br><a href="products.html">ดูรายละเอียดเพิ่มเติม</a>
             </li>
             <br>
             <li>
-                <strong>คีย์บอร์ดมีสาย (Mechanical Keyboard)</strong> - ราคา 1,200 บาท
+                <strong>คีย์บอร์ดมีสาย (Mechanical Keyboard)</strong>
+                ราคา 1,200 บาท 
                 <br><a href="products.html">ดูรายละเอียดเพิ่มเติม</a>
             </li>
         </ul>
