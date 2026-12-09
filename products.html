@@ -2,17 +2,161 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>สินค้าทั้งหมด - ร้านขายอุปกรณ์ไอทีอย่างง่าย</title>
+    <!-- นำเข้าฟอนต์ภาษาไทยสวยๆ จาก Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ตั้งค่าพื้นฐานของหน้าเว็บ */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ส่วนหัวและเมนูนำทาง */
+        header {
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* ซ่อนเส้น hr เดิมเพราะใช้เงาและพื้นหลังแบ่งสัดส่วนแทนแล้ว */
+        hr {
+            display: none;
+        }
+
+        /* ส่วนเนื้อหาหลัก */
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        main h2 {
+            margin-bottom: 20px;
+            color: #0f172a;
+            border-left: 5px solid #2563eb;
+            padding-left: 12px;
+        }
+
+        /* ตกแต่งตารางสินค้า */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: none; /* ลบเส้นขอบ border="1" เดิม */
+        }
+
+        thead {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* จัดกึ่งกลางเฉพาะคอลัมน์ รหัส, รูปภาพ, ราคา และปุ่ม */
+        th:nth-child(1), td:nth-child(1),
+        th:nth-child(2), td:nth-child(2),
+        th:nth-child(4), td:nth-child(4),
+        th:nth-child(5), td:nth-child(5) {
+            text-align: center;
+        }
+
+        /* เอฟเฟกต์เมื่อนำเมาส์ชี้แถวสินค้า */
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* ตกแต่งรูปภาพสินค้า */
+        td img {
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* เน้นตัวเลขราคา */
+        td:nth-child(4) {
+            font-weight: 600;
+            color: #16a34a;
+            font-size: 18px;
+        }
+
+        /* ตกแต่งลิงก์สั่งซื้อให้เป็นปุ่มกด */
+        td a {
+            display: inline-block;
+            background-color: #2563eb;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        td a:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* ส่วนท้ายเว็บ */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            background-color: #e2e8f0;
+            color: #475569;
+            font-size: 14px;
+        }
+    </style>
 </head>
 <body>
 
     <header>
-        <h1>ร้าน IT Simple Shop Pimon</h1>
+        <h1>ร้าน IT Simple Shop</h1>
 
         <nav>
-            <a href="index.html">หน้าแรก</a> |
-            <a href="products.html">สินค้าทั้งหมด</a> |
-            <a href="register.html">สมัครสมาชิก</a> |
+            <a href="index.html">หน้าแรก</a>
+            <a href="products.html">สินค้าทั้งหมด</a>
+            <a href="register.html">สมัครสมาชิก</a>
             <a href="contact.html">ติดต่อเรา</a>
         </nav>
         <hr>
@@ -21,7 +165,7 @@
     <main>
         <h2>รายการสินค้าทั้งหมด</h2>
 
-        <table border="1" cellpadding="10" cellspacing="0">
+        <table>
             <thead>
                 <tr>
                     <th>รหัสสินค้า</th>
